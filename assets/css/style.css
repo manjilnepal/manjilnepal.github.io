@@ -1,26 +1,59 @@
 /* Fonts loaded via <link> in HTML for non-blocking parallel fetch */
 
 /* ── Design tokens ──
-   Light academic palette: white page, black text, ocean-teal links that
-   turn coral on hover, neutral grey rules. The site is light-only. */
+   Light academic palette: white page, black text, burnt-orange links that
+   turn deep blue on hover, neutral grey rules. A dark theme (below) swaps
+   these tokens when <html data-theme="dark"> is set by the theme toggle. */
 :root {
   color-scheme: light;
   --text: #1a1a1a;
   --text-muted: #4d4d4d;
   --text-faint: #6b6b6b;
-  --link: #0d8073;
-  --link-hover: #e5603f;
+  --link: #c0530e;
+  --link-hover: #1f4fa3;
   --rule: #e2e2e2;
   --rule-soft: #eeeeee;
-  --surface: #f4f8f7;
+  --surface: #fcf7f2;
   --bg: #ffffff;
   --accent-strong: #b54708;
   --figure-bg: #ffffff;
   --figure-filter: none;
-  /* Source Serif for the name, section headings and titles; Inter for
+  --on-link: #ffffff;          /* text on a link-coloured fill (chips, tabs) */
+  --track: #c9ced6;            /* switch track, off state */
+  --scroll-thumb: #b9bec6;
+  --scroll-thumb-hover: #8f959e;
+  --new-bg: #fdefe3;           /* highlight behind new news items */
+  --thesis-rule: #ecc3a4;
+  --backdrop: rgba(255, 255, 255, 0.85);
+  /* IBM Plex Serif for the name, section headings and titles; IBM Plex Sans for
      reading. Noto Serif Devanagari covers the Nepali half of the name. */
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-display: 'Source Serif 4', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'IBM Plex Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+}
+
+/* Dark theme: near-black page, off-white text, the same orange/blue pair
+   lifted in lightness so links stay readable. Figures keep a white card. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #e6e4e1;
+  --text-muted: #b8b4ae;
+  --text-faint: #8f8a84;
+  --link: #f0894a;
+  --link-hover: #8fb4ff;
+  --rule: #34312e;
+  --rule-soft: #262422;
+  --surface: #1b1917;
+  --bg: #121110;
+  --accent-strong: #f5a35c;
+  --figure-bg: #ffffff;
+  --figure-filter: brightness(0.92);
+  --on-link: #121110;
+  --track: #4a4744;
+  --scroll-thumb: #4f4b47;
+  --scroll-thumb-hover: #6c6762;
+  --new-bg: #2a1e15;
+  --thesis-rule: #7a4a2a;
+  --backdrop: rgba(0, 0, 0, 0.8);
 }
 
 /* ── Reset & Base ── */
@@ -99,7 +132,7 @@
   width: 34px;
   height: 19px;
   border-radius: 999px;
-  background: #c9ced6;
+  background: var(--track);
 }
 
 .voice-thumb {
@@ -120,6 +153,51 @@
 
 .voice-toggle[aria-checked="true"] .voice-thumb {
   transform: translateX(15px);
+}
+
+/* ── Light / dark theme toggle ── */
+/* A round button in the same pill style; shows a moon in light mode
+   (click for dark) and a sun in dark mode (click for light). */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+
+.theme-toggle:hover {
+  color: var(--link);
+  border-color: var(--link);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 body {
@@ -234,14 +312,81 @@ strong {
   box-shadow: 0 0 0 1px var(--rule), 0 0 0 6px var(--bg), 0 0 0 7px var(--rule-soft);
 }
 
-.header-photo a:hover img {
+/* The photo is a button: clicking it pops up a "Hi!" speech bubble and
+   gives the portrait a little wave (see home.js). */
+.photo-hi {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+.photo-hi:hover img {
   box-shadow: 0 0 0 1px var(--link), 0 0 0 6px var(--bg), 0 0 0 7px var(--rule);
 }
 
-.header-photo a:focus-visible {
+.photo-hi:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 6px;
-  border-radius: 50%;
+}
+
+.photo-hi.is-waving img {
+  animation: photo-wave 0.6s ease-in-out;
+}
+
+@keyframes photo-wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-6deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
+
+/* Speech bubble at the photo's upper left, its tail pointing at the face. */
+.hi-bubble {
+  position: absolute;
+  top: -10px;
+  left: -22px;
+  padding: 7px 14px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--on-link);
+  background: var(--link);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transform-origin: 85% 100%;
+  transform: scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.hi-bubble::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: -7px;
+  border-width: 8px 7px 0 7px;
+  border-style: solid;
+  border-color: var(--link) transparent transparent transparent;
+}
+
+.hi-bubble.is-shown {
+  transform: scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-hi.is-waving img { animation: none; }
+  .hi-bubble { transition: opacity 0.2s ease; transform: none; }
 }
 
 .links {
@@ -534,7 +679,7 @@ strong {
 .thesis {
   margin-top: 12px;
   padding: 1px 0 2px 14px;
-  border-left: 2px solid #9fcfc8;
+  border-left: 2px solid var(--thesis-rule);
 }
 
 .thesis-label {
@@ -694,7 +839,7 @@ strong {
 }
 
 .lightbox::backdrop {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--backdrop);
   backdrop-filter: blur(3px);
 }
 
@@ -934,18 +1079,18 @@ details p {
 }
 
 .news-viewport::-webkit-scrollbar-thumb {
-  background: #b9bec6;
+  background: var(--scroll-thumb);
   border-radius: 8px;
 }
 
 .news-viewport::-webkit-scrollbar-thumb:hover {
-  background: #8f959e;
+  background: var(--scroll-thumb-hover);
 }
 
 @supports (-moz-appearance: none) {
   .news-viewport {
     scrollbar-width: thin;
-    scrollbar-color: #b9bec6 var(--surface);
+    scrollbar-color: var(--scroll-thumb) var(--surface);
   }
 }
 
@@ -977,10 +1122,10 @@ details p {
   color: var(--text);
 }
 
-/* New entries: a soft highlight and a teal date led by a dot.
+/* New entries: a soft highlight and an orange date led by a dot.
    Add class="news-item is-new" to mark an item; remove it when it ages out. */
 .news-item.is-new {
-  background: #e8f6f3;
+  background: var(--new-bg);
 }
 
 .news-item.is-new .news-date {
@@ -1014,34 +1159,15 @@ details p {
   color: var(--text);
 }
 
-/* ── Miscellaneous entries ── */
-.misc-item {
-  display: flex;
-  gap: 20px;
-  padding: 16px 0;
+/* ── Miscellaneous page ── */
+/* Plain entries separated by hairlines, like the homepage lists. */
+.misc-entry {
+  padding: 14px 0;
   border-bottom: 1px solid var(--rule-soft);
-  align-items: flex-start;
 }
 
-.misc-item:last-child {
+.misc-entry:last-child {
   border-bottom: none;
-}
-
-.misc-img {
-  flex-shrink: 0;
-  width: 170px;
-}
-
-.misc-img img {
-  width: 100%;
-  display: block;
-  border-radius: 6px;
-  border: 1px solid var(--rule-soft);
-}
-
-.misc-body {
-  flex: 1;
-  min-width: 0;
 }
 
 .misc-title {
@@ -1051,19 +1177,25 @@ details p {
 }
 
 span.misc-title {
+  display: block;
   color: var(--text);
 }
 
-.misc-date {
+.misc-meta {
   font-size: 14px;
   color: var(--text-faint);
 }
 
-.misc-body p {
+.misc-entry p {
   margin-top: 6px;
   font-size: 15.5px;
   line-height: 1.6;
   color: var(--text-muted);
+}
+
+.misc-entry p.misc-next {
+  font-size: 15px;
+  color: var(--text);
 }
 
 /* ── From the Timeline (miscellaneous/timeline/) ── */
@@ -1247,7 +1379,7 @@ span.misc-title {
 }
 
 .dl-chip-announced {
-  color: #fff;
+  color: var(--on-link);
   background: var(--link);
   border: 1px solid var(--link);
 }
@@ -1267,7 +1399,7 @@ span.misc-title {
 }
 
 a.dl-chip:hover {
-  color: #fff;
+  color: var(--on-link);
   background: var(--link-hover);
   border: 1px solid var(--link-hover);
 }
@@ -1316,7 +1448,7 @@ a.dl-chip:hover {
 }
 
 .dl-year-tab[aria-pressed="true"] {
-  color: #fff;
+  color: var(--on-link);
   background: var(--link);
 }
 
@@ -1364,7 +1496,7 @@ a.dl-chip:hover {
 }
 
 .dl-filter[aria-pressed="true"] {
-  color: #fff;
+  color: var(--on-link);
   background: var(--link);
   border-color: var(--link);
 }
@@ -1402,7 +1534,7 @@ a.dl-chip:hover {
 
 .dl-card:target {
   border-color: var(--link-hover);
-  box-shadow: 0 0 0 3px rgba(229, 96, 63, 0.15);
+  box-shadow: 0 0 0 3px rgba(31, 79, 163, 0.15);
 }
 
 /* Calendar-page date block: month on top, day below. */
@@ -1423,7 +1555,7 @@ a.dl-chip:hover {
   letter-spacing: 0.06em;
   text-align: center;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--on-link);
   background: var(--link);
 }
 
@@ -1647,14 +1779,6 @@ a.dl-chip:hover {
     padding: 7px 10px;
   }
 
-  .misc-item {
-    flex-direction: column;
-  }
-
-  .misc-img {
-    width: 100%;
-    max-width: 280px;
-  }
 }
 
 /* ── Print (for CV-style printing) ── */
@@ -1663,6 +1787,7 @@ a.dl-chip:hover {
     max-width: none;
     font-size: 11pt;
     color: #000;
+    background: #fff;
   }
 
   a {
@@ -1676,6 +1801,7 @@ a.dl-chip:hover {
   .footer-flag,
   .to-top,
   .controls,
+  .hi-bubble,
   .lightbox {
     display: none;
   }

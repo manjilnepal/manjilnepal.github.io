@@ -90,3 +90,25 @@
     window.scrollTo(0, 0);
   });
 })();
+
+// Profile photo says hi: a speech bubble pops up and the portrait gives a
+// little wave, then the bubble fades after a couple of seconds.
+(function () {
+  var btn = document.getElementById('photo-hi');
+  var bubble = document.getElementById('hi-bubble');
+  if (!btn || !bubble) return;
+  var timer;
+
+  btn.addEventListener('click', function () {
+    clearTimeout(timer);
+    bubble.textContent = 'Hi! \uD83D\uDC4B';
+    bubble.classList.add('is-shown');
+    btn.classList.remove('is-waving');
+    void btn.offsetWidth; // restart the wave on repeated clicks
+    btn.classList.add('is-waving');
+    timer = setTimeout(function () {
+      bubble.classList.remove('is-shown');
+      btn.classList.remove('is-waving');
+    }, 2200);
+  });
+})();

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Manjil Nepal – life outside research: notes, trips, and other things.">
+  <meta name="description" content="Manjil Nepal – life outside research: a conference deadline tracker, talks, and links worth bookmarking.">
   <meta name="author" content="Manjil Nepal">
   <meta name="theme-color" content="#ffffff">
   <title>Miscellaneous – Manjil Nepal</title>
@@ -12,11 +12,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=Noto+Serif+Devanagari:wght@600&display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261108">
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261206f">
+  <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 
 <body>
+
+  <div class="controls">
+    <button class="theme-toggle" type="button" id="theme-toggle"
+            aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+
 
   <!-- ── Nav ── -->
   <nav class="page-nav">
@@ -26,63 +36,25 @@
   </nav>
 
   <!--
-    To add an entry to any section, copy this block. The image is optional;
-    drop the .misc-img element entirely for a text-only entry. Images live in
-    assets/img/misc/.
+    To add an entry to any section, copy this block. Use <span class="misc-title">
+    instead of <a> for an entry without a link.
 
-  <div class="misc-item">
-    <div class="misc-img">
-      <img src="../assets/img/misc/your-photo.jpg" alt="Short description" loading="lazy">
-    </div>
-    <div class="misc-body">
+    <div class="misc-entry">
       <a class="misc-title" href="#">Title of the thing</a>
-      <div class="misc-date">Month Year</div>
-      <p>A few sentences about it.</p>
+      <div class="misc-meta">Month Year &middot; Where</div>
+      <p>One short line about it.</p>
     </div>
-  </div>
   -->
 
-  <!-- ── CS deadlines ── -->
-  <section class="section" id="deadlines">
-    <h2>CS Conference Deadlines</h2>
+  <!-- ── Things I Built ── -->
+  <section class="section" id="built">
+    <h2>Things I Built</h2>
 
-    <div class="misc-item">
-      <div class="misc-body">
-        <a class="misc-title" href="deadlines/">Upcoming paper deadlines, by area</a>
-        <div class="misc-date">Kept up to date</div>
-        <p>Machine learning, computer vision, NLP, ML systems, HPC and edge computing venues: a year-at-a-glance
-          calendar and every conference&#8217;s next deadline, filterable by domain.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── From the Timeline ── -->
-  <section class="section" id="timeline">
-    <h2>From the Timeline</h2>
-
-    <div class="misc-item">
-      <div class="misc-body">
-        <a class="misc-title" href="timeline/">Funny and interesting posts, by conference</a>
-        <div class="misc-date">Ongoing since November 2026</div>
-        <p>Reviewer horror stories, sharp analyses and the occasional perfect meme from X and LinkedIn, sorted
-          by conference.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Worth Bookmarking ── useful external resources -->
-  <section class="section" id="bookmarks">
-    <h2>Worth Bookmarking</h2>
-
-    <div class="misc-item">
-      <div class="misc-body">
-        <a class="misc-title" href="https://bbycroft.net/llm" target="_blank" rel="noopener">LLM Visualization: a
-          transformer running in 3D</a>
-        <div class="misc-date">Brendan Bycroft &middot; interactive</div>
-        <p>A step-by-step 3D walkthrough of a GPT-style model doing inference, from token embeddings through
-          attention and MLP blocks to the output softmax, with every matrix multiply laid out in view. The
-          clearest picture I know of what actually happens inside a transformer.</p>
-      </div>
+    <div class="misc-entry" id="deadlines">
+      <a class="misc-title" href="deadlines/">CS Conference Deadlines</a>
+      <p>Paper deadlines for ML, vision, NLP and systems venues.</p>
+      <!-- Filled in by assets/js/misc.js from deadlines/deadlines.js. -->
+      <p class="misc-next" id="misc-next" hidden>Next up: <span id="misc-next-list"></span></p>
     </div>
   </section>
 
@@ -90,15 +62,24 @@
   <section class="section" id="talks">
     <h2>Talks</h2>
 
-    <div class="misc-item">
-      <div class="misc-body">
-        <span class="misc-title">Accelerating LLM Inference with Speculative Decoding at the Edge</span>
-        <div class="misc-date">November 2026 &middot; PyTorch Community Nepal (online)</div>
-        <a href="../data/talks/speculative-decoding-pytorch-nepal.pdf" target="_blank">slides</a>
-        /
-        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7522672305756577792/"
-          target="_blank">announcement</a>
-      </div>
+    <div class="misc-entry">
+      <span class="misc-title">Accelerating LLM Inference with Speculative Decoding at the Edge</span>
+      <div class="misc-meta">November 2026 &middot; PyTorch Community Nepal (online)</div>
+      <a href="../data/talks/speculative-decoding-pytorch-nepal.pdf" target="_blank">slides</a>
+      /
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7522672305756577792/"
+        target="_blank" rel="noopener">announcement</a>
+    </div>
+  </section>
+
+  <!-- ── Worth Bookmarking ── useful external resources -->
+  <section class="section" id="bookmarks">
+    <h2>Worth Bookmarking</h2>
+
+    <div class="misc-entry">
+      <a class="misc-title" href="https://bbycroft.net/llm" target="_blank" rel="noopener">LLM Visualization</a>
+      <div class="misc-meta">Brendan Bycroft &middot; bbycroft.net</div>
+      <p>A transformer running in 3D, step by step.</p>
     </div>
   </section>
 
@@ -110,6 +91,10 @@
   </footer>
 
 
+  <!-- Same data as the deadlines page; bump ?v= here too when deadlines.js changes. -->
+  <script src="deadlines/deadlines.js?v=20261108" defer></script>
+  <script src="../assets/js/misc.js?v=20261206b" defer></script>
+  <script src="../assets/js/theme.js?v=20261206" defer></script>
 </body>
 
 </html>
