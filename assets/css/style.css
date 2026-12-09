@@ -1404,6 +1404,60 @@ a.dl-chip:hover {
   border: 1px solid var(--link-hover);
 }
 
+/* Hover card for a chip: deadline, dates, venue. Placed by deadlines.js. */
+.dl-pop {
+  position: fixed;
+  z-index: 20;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+.dl-pop-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.dl-pop-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dl-pop-rows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 10px;
+  margin: 0;
+}
+
+.dl-pop-rows dt {
+  color: var(--text-faint);
+}
+
+.dl-pop-rows dd {
+  margin: 0;
+}
+
+.dl-pop-foot {
+  margin-top: 7px;
+  padding-top: 6px;
+  font-size: 12px;
+  color: var(--text-faint);
+  border-top: 1px solid var(--rule-soft);
+}
+
 /* Year tabs sit on the heading's baseline, right-aligned. */
 .dl-year-head {
   display: flex;
@@ -1544,6 +1598,11 @@ a.dl-chip:hover {
   align-items: center;
   overflow: hidden;
   border: 1px solid var(--link);
+  border-radius: 8px;
+}
+
+/* The date block is a link; keep its rounded corners when focused. */
+.dl-date:focus-visible {
   border-radius: 8px;
 }
 

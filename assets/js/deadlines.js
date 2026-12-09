@@ -3,7 +3,9 @@
    top to bottom:
      1. Year summary: January–December for this year or next (tabs), each
         month listing the conferences whose paper deadline falls in it
-        (passed, announced, or expected from the previous edition).
+        (passed, announced, or expected from the previous edition). Each
+        name links to the conference's official site; hovering it shows a
+        small card with the deadline, dates and venue.
      2. Domain filter toggles (remembered per browser).
      3. Conference grid for the selected domains, in date order: a card per
         open round, and a card per TBA venue at its expected month.
@@ -137,16 +139,21 @@
   var YEARS = [thisYear, thisYear + 1];
   var summaryYear = thisYear;
 
-  // Every known and projected paper deadline, as { e, y, m, at, kind, tip }.
+  // Every known and projected paper deadline, as
+  // { e, y, m, at, kind, edition, k }; `k` is the known deadline it comes
+  // from (for an expected one, the deadline it was projected from).
   var occurrences = [];
   entries.forEach(function (e) {
     var conf = e.conf;
     var current = e.allRounds.map(function (r) {
-      return { src: r.d.paper, at: r.paper, label: r.label, edition: conf.year };
+      return {
+        src: r.d.paper, at: r.paper, tz: conf.tz, label: r.label, edition: conf.year,
+        abstract: r.d.abstract, abstractLabel: r.d.abstractLabel
+      };
     });
     var previous = conf.last ? [{
-      src: conf.last.paper, at: toEpoch(conf.last.paper, conf.last.tz || conf.tz), label: '',
-      edition: conf.last.year || conf.year - e.every
+      src: conf.last.paper, at: toEpoch(conf.last.paper, conf.last.tz || conf.tz),
+      tz: conf.last.tz || conf.tz, label: '', edition: conf.last.year || conf.year - e.every
     }] : [];
     var known = current.concat(previous);
     known.forEach(function (k) {
@@ -154,7 +161,7 @@
       occurrences.push({
         e: e, y: p.y, m: p.m, at: k.at,
         kind: k.at <= now ? 'passed' : 'announced',
-        tip: conf.name + ' ' + k.edition + (k.label ? ' (' + k.label + ')' : '') + ': paper ' + fmtFull(k.src, conf.tz)
+        edition: k.edition, k: k
       });
     });
 
@@ -170,8 +177,7 @@
         occurrences.push({
           e: e, y: p.y + shift, m: p.m, at: Date.UTC(p.y + shift, p.m, p.d),
           kind: 'expected',
-          tip: conf.name + ' ' + nextEdition + (k.label ? ' (' + k.label + ')' : '') +
-            ': expected ' + MONTHS[p.m] + ' ' + (p.y + shift) + ', based on ' + fmtDay(k.src)
+          edition: nextEdition, k: k
         });
       });
     }
@@ -179,9 +185,86 @@
 
   var KIND_ORDER = { passed: 0, announced: 1, expected: 2 };
 
+  // ── Hover card for the summary chips ──
+  // One shared box, filled in and placed under whichever chip is hovered or
+  // focused: the deadline, then the conference dates and venue. Dates and
+  // venue belong to the edition in the data, so other editions say so.
+
+  var pop = el('div', 'dl-pop');
+  pop.id = 'dl-pop';
+  pop.setAttribute('role', 'tooltip');
+  pop.hidden = true;
+  document.body.appendChild(pop);
+  var popFor = null;
+
+  // "Nov 10, 2026": always with the year, unlike fmtDay.
+  function fmtDate(s) {
+    var p = parts(s);
+    return p ? MONTHS[p.m] + ' ' + p.d + ', ' + p.y : s;
+  }
+
+  function fillPop(o) {
+    var conf = o.e.conf, k = o.k;
+    var rows = el('dl', 'dl-pop-rows');
+    function row(term, value) {
+      if (!value) return;
+      rows.appendChild(el('dt', null, term));
+      rows.appendChild(el('dd', null, value));
+    }
+
+    row('Round', k.label);
+    if (o.kind === 'expected') {
+      row('Paper', 'Expected ' + MONTHS_LONG[o.m] + ' ' + o.y + ' (last: ' + fmtDate(k.src) + ')');
+    } else {
+      row('Paper', fmtFull(k.src, k.tz) + (o.kind === 'passed' ? ' (passed)' : ''));
+      if (k.abstract) row(k.abstractLabel || 'Abstract', fmtDate(k.abstract));
+    }
+    if (o.edition === conf.year) {
+      row('Dates', conf.when);
+      row('Venue', conf.where);
+    } else if (o.edition < conf.year) {
+      row('Next', [conf.name + ' ' + conf.year, conf.when, conf.where].filter(Boolean).join(' · '));
+    } else {
+      row('Venue', 'Not announced yet');
+    }
+
+    var head = el('div', 'dl-pop-head');
+    head.appendChild(el('span', 'dl-pop-title', conf.name + ' ' + o.edition));
+    head.appendChild(el('span', 'dl-tag', o.e.area.short || o.e.area.name));
+    pop.replaceChildren(head, rows, el('div', 'dl-pop-foot', 'Click to open the official site'));
+  }
+
+  function showPop(a, o) {
+    fillPop(o);
+    pop.hidden = false;
+    popFor = a;
+    a.setAttribute('aria-describedby', pop.id);
+    // Below the chip, or above it when there is no room; kept on screen.
+    var r = a.getBoundingClientRect();
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var top = r.bottom + 6;
+    if (top + h > vh - 8 && r.top - h - 6 >= 8) top = r.top - h - 6;
+    pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  function hidePop() {
+    pop.hidden = true;
+    if (popFor) popFor.removeAttribute('aria-describedby');
+    popFor = null;
+  }
+
+  // The box is fixed to the window, so hide it rather than let it drift.
+  window.addEventListener('scroll', hidePop, { passive: true });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') hidePop();
+  });
+
   var summarySec = el('section', 'section dl-year');
 
   function renderSummary() {
+    hidePop();
     summarySec.replaceChildren();
     var head = el('div', 'dl-year-head');
     head.appendChild(el('h2', null, 'Year at a glance'));
@@ -221,8 +304,13 @@
         if (seen[key]) return;                      // one chip per venue per month
         seen[key] = true;
         var a = el('a', 'dl-chip dl-chip-' + o.kind, o.e.conf.name);
-        a.href = '#' + o.e.id;
-        a.title = o.tip;
+        a.href = o.e.conf.link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.addEventListener('mouseenter', function () { showPop(a, o); });
+        a.addEventListener('mouseleave', hidePop);
+        a.addEventListener('focus', function () { showPop(a, o); });
+        a.addEventListener('blur', hidePop);
         names.appendChild(a);
       });
       if (!items.length) names.appendChild(el('span', 'dl-month-empty', '—'));
@@ -322,7 +410,11 @@
     var li = el('li', 'dl-card' + (r ? '' : ' dl-card-tba'));
     if (it.first) li.id = e.id;
 
-    var date = el('div', 'dl-date');
+    // The date block links to the official site, like the name.
+    var date = el('a', 'dl-date');
+    date.href = e.conf.link;
+    date.target = '_blank';
+    date.rel = 'noopener';
     if (r) {
       var p = parts(r.d.paper);
       date.appendChild(el('span', 'dl-date-m', MONTHS[p.m]));

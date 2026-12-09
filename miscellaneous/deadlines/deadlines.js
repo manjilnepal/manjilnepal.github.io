@@ -2,7 +2,9 @@
 
    Initial data (Nov 2026) came from the community-maintained ccf-deadlines
    list (github.com/ccfddl/ccf-deadlines); every venue was then checked
-   against its official call for papers on 2026-11-08. Re-check the official
+   against its official call for papers on 2026-11-08 and again on
+   2026-12-09. When the next edition has an official page, the entry moves
+   to it and keeps the old paper deadline in `last`. Re-check the official
    call before relying on a date.
 
    ── Fields ──
@@ -31,7 +33,7 @@
    matter: each area is sorted by the next upcoming deadline. To add an area,
    copy a whole { id, name, confs } block. */
 window.DEADLINES = {
-  updated: "2026-11-08",
+  updated: "2026-12-09",
   areas: [
     {
       id: "ml",
@@ -56,7 +58,9 @@ window.DEADLINES = {
           when: "July 31 - August 6, 2027",
           where: "Riocentro, Rio de Janeiro, Brazil",
           tz: "AoE",
-          deadlines: [],
+          deadlines: [
+            { paper: "2027-01-22 23:59", abstract: "2027-01-14 23:59" }
+          ],
           last: { paper: "2026-01-29 11:59", tz: "UTC", year: 2026 }
         },
         {
@@ -115,7 +119,7 @@ window.DEADLINES = {
           name: "CVPR",
           year: 2027,
           link: "https://cvpr.thecvf.com/Conferences/2027",
-          when: "June 20-25, 2027",
+          when: "June 20-24, 2027",
           where: "Seattle, WA, United States",
           tz: "AoE",
           deadlines: [
@@ -127,7 +131,7 @@ window.DEADLINES = {
           year: 2027,
           every: 2,
           link: "https://iccv.thecvf.com/Conferences/2027",
-          when: "October 2-8, 2027",
+          when: "October 3-7, 2027",
           where: "Hong Kong, China",
           tz: "AoE",
           deadlines: [],
@@ -138,7 +142,7 @@ window.DEADLINES = {
           year: 2026,
           every: 2,
           link: "https://eccv.ecva.net/",
-          when: "September 10-12, 2026",
+          when: "September 8-12, 2026",
           where: "Malmö, Sweden",
           tz: "UTC-8",
           deadlines: [
@@ -183,7 +187,8 @@ window.DEADLINES = {
           where: "Kyoto, Japan",
           tz: "AoE",
           deadlines: [
-            { paper: "2027-01-04 23:59", label: "ARR submission" }
+            { paper: "2027-01-04 23:59", label: "ARR submission" },
+            { paper: "2027-03-15 23:59", label: "ARR commitment" }
           ],
           last: { paper: "2026-01-05 23:59", tz: "AoE", year: 2026 }
         },
@@ -191,7 +196,7 @@ window.DEADLINES = {
           name: "EMNLP",
           year: 2026,
           link: "https://2026.emnlp.org/",
-          when: "October 25-27, 2026",
+          when: "October 24-29, 2026",
           where: "Budapest, Hungary (Hybrid)",
           tz: "AoE",
           deadlines: [
@@ -231,20 +236,19 @@ window.DEADLINES = {
         },
         {
           name: "OSDI",
-          year: 2027,
-          link: "https://www.usenix.org/conference/osdi27",
-          when: "July 7-9, 2027",
-          where: "Baltimore, MD, USA",
+          year: 2028,
+          link: "https://www.usenix.org/conference/osdi28",
+          when: "July 10-12, 2028",
+          where: "Seattle, WA, USA",
           tz: "UTC",
-          deadlines: [
-            { paper: "2026-12-08 22:59", abstract: "2026-12-01 22:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-12-08 22:59", tz: "UTC", year: 2027 }
         },
         {
           name: "SOSP",
           year: 2026,
           link: "https://sigops.org/s/conferences/sosp/2026/index.html",
-          when: "September 30 - October 2, 2026",
+          when: "September 29 - October 2, 2026",
           where: "Clarion Congress Hotel Prague, Prague, Czechia",
           tz: "AoE",
           deadlines: [
@@ -265,14 +269,15 @@ window.DEADLINES = {
         },
         {
           name: "ATC",
-          year: 2026,
-          link: "https://sigops.org/s/conferences/atc/2026/index.html",
-          when: "November 16-18, 2026",
-          where: "Hyatt Hotel, Shatin, Hong Kong, China",
-          tz: "UTC",
+          year: 2027,
+          link: "https://atc.sigops.org/2027/",
+          when: "June 28 - July 1, 2027",
+          where: "Le Couvent des Jacobins, Rennes, France",
+          tz: "AoE",
           deadlines: [
-            { paper: "2026-06-11 11:59" }
-          ]
+            { paper: "2027-01-19 23:59" }
+          ],
+          last: { paper: "2026-06-11 11:59", tz: "UTC", year: 2026 }
         },
         {
           name: "ASPLOS",
@@ -289,7 +294,7 @@ window.DEADLINES = {
         {
           name: "NSDI",
           year: 2028,
-          link: "https://www.usenix.org/conferences/byname/178",
+          link: "https://www.usenix.org/conference/nsdi28",
           when: "May 9-11, 2028",
           where: "Santa Clara, CA, USA",
           tz: "UTC-7",
@@ -317,25 +322,27 @@ window.DEADLINES = {
       confs: [
         {
           name: "SC",
-          year: 2026,
-          link: "https://sc26.supercomputing.org/",
-          when: "November 16-20, 2026",
-          where: "McCormick Place, Chicago, Illinois, USA",
+          year: 2027,
+          link: "https://sc27.supercomputing.org/",
+          when: "November 14-19, 2027",
+          where: "Colorado Convention Center, Denver, Colorado, USA",
           tz: "AoE",
           deadlines: [
-            { paper: "2026-04-08 23:59", abstract: "2026-04-01 23:59" }
-          ]
+            { paper: "2027-04-01 23:59", abstract: "2027-03-25 23:59" }
+          ],
+          last: { paper: "2026-04-08 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "HPDC",
-          year: 2026,
-          link: "https://hpdc.sci.utah.edu/2026/",
-          when: "July 14-16, 2026",
-          where: "Cleveland, OH, USA",
+          year: 2027,
+          link: "https://hpdc.sci.utah.edu/2027/",
+          when: "June 7-10, 2027",
+          where: "Atlanta, Georgia, USA (part of ACM FCRC 2027)",
           tz: "AoE",
           deadlines: [
-            { paper: "2026-02-05 23:59", abstract: "2026-01-29 23:59" }
-          ]
+            { paper: "2027-01-18 23:59", abstract: "2027-01-11 23:59" }
+          ],
+          last: { paper: "2026-02-05 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "IPDPS",
@@ -367,7 +374,8 @@ window.DEADLINES = {
           where: "Dallas-Fort Worth, Texas, USA",
           tz: "AoE",
           deadlines: [
-            { paper: "2026-12-01 23:59", abstract: "2026-11-24 23:59" }
+            // Extended from Nov 24 / Dec 1 (announced 2026-11-23).
+            { paper: "2026-12-08 23:59", abstract: "2026-12-01 23:59" }
           ]
         },
         {
@@ -377,26 +385,27 @@ window.DEADLINES = {
           when: "July 5-8, 2027",
           where: "Melbourne, Australia",
           tz: "AoE",
-          deadlines: [],
+          deadlines: [
+            { paper: "2027-01-13 23:59", abstract: "2027-01-06 23:59" }
+          ],
           last: { paper: "2026-01-21 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "ICPP",
-          year: 2026,
-          link: "https://icpp2026.github.io/",
-          when: "September 29-October 1, 2026",
-          where: "Singapore",
+          year: 2027,
+          link: "https://icpp2027.github.io/",
+          when: "September 13-17, 2027",
+          where: "Sapporo, Japan",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-05-01 23:59", abstract: "2026-04-24 23:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-05-01 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "Euro-Par",
           year: 2027,
           link: "https://2027.euro-par.org/",
           when: "August 23-27, 2027",
-          where: "",
+          where: "University of Groningen, Groningen, Netherlands",
           tz: "AoE",
           deadlines: [],
           last: { paper: "2026-03-13 23:59", tz: "AoE", year: 2026 }
@@ -407,33 +416,34 @@ window.DEADLINES = {
           link: "https://middleware-conf.github.io/2027/call-for-papers/",
           when: "December 13-17, 2027",
           where: "Kyoto, Japan",
-          // The CFP gives dates only; times are the HotCRP submission sites' closing times.
-          tz: "UTC",
+          // The CFP gives dates only; the winter HotCRP site closes at 23:59 AoE.
+          tz: "AoE",
           deadlines: [
-            { paper: "2026-12-04 12:00", abstract: "2026-11-27 12:00", label: "Winter round" },
-            { paper: "2027-06-04 12:00", abstract: "2027-05-28 12:00", label: "Summer round" }
+            { paper: "2026-12-04 23:59", abstract: "2026-11-27 23:59", label: "Winter round" },
+            { paper: "2027-06-04 23:59", abstract: "2027-05-28 23:59", label: "Summer round" }
           ],
           last: { paper: "2026-06-05 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "CLUSTER",
-          year: 2026,
-          link: "https://clustercomp.org/2026",
-          when: "September 23-25, 2026",
-          where: "Alexandria, Virginia, USA",
+          year: 2027,
+          link: "https://clustercomp.org/2027/",
+          when: "September 21-24, 2027",
+          where: "Rennes, France",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-05-07 23:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-05-07 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "HiPC",
-          year: 2027,
+          year: 2026,
           link: "https://hipc.org/",
-          when: "December 2027",
-          where: "India",
+          when: "December 16-19, 2026",
+          where: "Bengaluru, India",
           tz: "AoE",
-          deadlines: []
+          deadlines: [
+            { paper: "2026-07-08 23:59", abstract: "2026-07-01 23:59" }
+          ]
         }
       ]
     },
