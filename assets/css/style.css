@@ -23,6 +23,12 @@
   --scroll-thumb: #b9bec6;
   --scroll-thumb-hover: #8f959e;
   --new-bg: #fdefe3;           /* highlight behind new news items */
+  --award-hi: #fde9a6;
+  --award-lo: #f2c14e;
+  --award-border: #c9962a;
+  --award-text: #5c3a00;
+  --award-disc: #ffffff;
+  --trophy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b07a00' d='M7 3h10v2h4v3a4 4 0 0 1-4 4h-.35A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 7.35 12H7a4 4 0 0 1-4-4V5h4V3zm0 4H5v1a2 2 0 0 0 2 2V7zm10 0v3a2 2 0 0 0 2-2V7h-2z'/%3E%3C/svg%3E");
   --thesis-rule: #ecc3a4;
   --backdrop: rgba(255, 255, 255, 0.85);
   /* IBM Plex Serif for the name, section headings and titles; IBM Plex Sans for
@@ -52,6 +58,11 @@
   --scroll-thumb: #4f4b47;
   --scroll-thumb-hover: #6c6762;
   --new-bg: #2a1e15;
+  --award-hi: #f5d77a;
+  --award-lo: #d9a632;
+  --award-border: #b9891f;
+  --award-text: #3a2400;
+  --award-disc: #fff8e1;
   --thesis-rule: #7a4a2a;
   --backdrop: rgba(0, 0, 0, 0.8);
 }
@@ -926,6 +937,43 @@ a:focus-visible .papertitle {
 }
 
 /* Conference tier badge shown beside the venue */
+/* Award badge: gold medal-style pill with a trophy disc, so awards stand
+   out from plain text. Colours come from the --award-* tokens. */
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 2px 11px 2px 2px;
+  border: 1px solid var(--award-border);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--award-hi) 0%, var(--award-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(120, 80, 0, 0.18);
+  color: var(--award-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Trophy inside a small white disc at the start of the pill */
+.award::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--award-disc) var(--trophy) center / 11px no-repeat;
+  box-shadow: 0 0 0 1px var(--award-border);
+}
+
+.news-text .award {
+  margin: 0 2px;
+  font-size: 12.5px;
+}
+
 .venue-rank {
   color: var(--accent-strong);
   font-size: 14px;
@@ -1196,6 +1244,303 @@ span.misc-title {
 .misc-entry p.misc-next {
   font-size: 15px;
   color: var(--text);
+}
+
+/* ── Blog index (blog/) ── */
+/* Newspaper-style N x 2 grid of posts (two columns at every width).
+   Flat cards: square images, hairline rules, no shadows or hover effects.
+   The whole card is clickable via the headline link. */
+.blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blog-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--surface);
+  filter: var(--figure-filter);
+}
+
+.blog-card-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+/* Text column fills the card; the date sits on the bottom edge. */
+.blog-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headline capped at 2 lines and summary at 2, so cards line up. */
+.blog-card-title,
+.blog-card-dek {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.blog-card-title {
+  margin: 2px 0 6px;
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.blog-card-title a {
+  color: var(--text);
+}
+
+.blog-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.blog-card-title a:hover,
+.blog-card-title a:focus-visible {
+  text-decoration: underline;
+}
+
+.blog-card-dek {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.blog-card-date {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+/* Every row gets the same height (grid-auto-rows: 1fr), so all cards are
+   the same size whatever their text length. */
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 0 22px;
+}
+
+.blog-grid .blog-card {
+  padding-bottom: 22px;
+}
+
+/* Thin vertical rule between the two columns, like a newspaper gutter. */
+.blog-grid .blog-card:nth-child(even)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 22px;
+  left: -11px;
+  border-left: 1px solid var(--rule-soft);
+}
+
+/* Stays two columns on phones; text steps down so it still fits. */
+@media (max-width: 640px) {
+  .blog-grid {
+    gap: 0 14px;
+  }
+
+  .blog-grid .blog-card {
+    padding-bottom: 16px;
+  }
+
+  .blog-grid .blog-card:nth-child(even)::before {
+    left: -7px;
+    bottom: 16px;
+  }
+
+  .blog-card-title {
+    font-size: 16px;
+  }
+
+  .blog-card-dek {
+    font-size: 13.5px;
+  }
+
+  .blog-card-kicker,
+  .blog-card-date {
+    font-size: 11.5px;
+  }
+}
+
+/* Area toggle above the posts: a plain tab bar. Tabs sit on a hairline;
+   the selected one is underlined in the link colour. Counts come from
+   assets/js/blog.js. No boxes or transitions. */
+.blog-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.blog-areas[hidden] {
+  display: none;
+}
+
+.blog-areas button {
+  margin-bottom: -1px;
+  padding: 6px 0 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.blog-areas button:hover {
+  color: var(--text);
+}
+
+.blog-areas button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.blog-areas button[aria-pressed="true"] {
+  color: var(--text);
+  border-bottom-color: var(--link);
+  cursor: default;
+}
+
+.blog-area-count {
+  margin-left: 5px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+.blog-area[hidden] {
+  display: none;
+}
+
+/* ── Blog posts (blog/<name>/) ── */
+/* Plain reading column: body copy at lede size, code in monospace on the
+   soft surface colour, figures on a white card like the homepage. */
+.post {
+  max-width: 68ch;
+}
+
+.post > .misc-meta {
+  margin-bottom: 18px;
+}
+
+.post p,
+.post ul,
+.post ol {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.post ul,
+.post ol {
+  padding-left: 22px;
+}
+
+.post li {
+  margin-bottom: 4px;
+}
+
+.post h3 {
+  margin: 26px 0 8px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.post code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 1px 4px;
+  background: var(--surface);
+  border-radius: 3px;
+}
+
+.post pre {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--rule-soft);
+  border-radius: 4px;
+  line-height: 1.55;
+}
+
+.post pre code {
+  padding: 0;
+  background: none;
+}
+
+.post blockquote {
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--rule);
+  color: var(--text-muted);
+}
+
+.post figure {
+  margin: 18px 0;
+}
+
+.post figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: var(--figure-bg);
+  filter: var(--figure-filter);
+}
+
+.post figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+/* References at the end of a post ("Original Paper", "More Readings"):
+   set apart by a hairline, smaller type than the body so it reads as back
+   matter. */
+.post-refs {
+  margin-top: 34px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule);
+}
+
+.post .post-refs h3 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+}
+
+.post .post-refs ul {
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.post .post-refs li {
+  margin-bottom: 8px;
 }
 
 /* ── From the Timeline (miscellaneous/timeline/) ── */

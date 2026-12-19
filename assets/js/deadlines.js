@@ -136,8 +136,9 @@
   //   expected  – projected from the latest known edition (same month,
   //               `every` years later) while the real date is unknown.
 
-  var YEARS = [thisYear, thisYear + 1];
-  var summaryYear = thisYear;
+  // Years in the summary: `years` from the data, else this year and next.
+  var YEARS = (data.years && data.years.length) ? data.years.slice() : [thisYear, thisYear + 1];
+  var summaryYear = YEARS.indexOf(thisYear) >= 0 ? thisYear : YEARS[0];
 
   // Every known and projected paper deadline, as
   // { e, y, m, at, kind, edition, k }; `k` is the known deadline it comes
@@ -267,10 +268,11 @@
     hidePop();
     summarySec.replaceChildren();
     var head = el('div', 'dl-year-head');
-    head.appendChild(el('h2', null, 'Year at a glance'));
+    head.appendChild(el('h2', null, YEARS.length < 2 ? summaryYear + ' at a glance' : 'Year at a glance'));
     var tabs = el('div', 'dl-year-tabs');
     tabs.setAttribute('role', 'group');
     tabs.setAttribute('aria-label', 'Year');
+    if (YEARS.length < 2) tabs.hidden = true;
     YEARS.forEach(function (y) {
       var b = el('button', 'dl-year-tab', String(y));
       b.type = 'button';

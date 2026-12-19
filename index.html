@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261213">
   <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 
@@ -62,6 +62,7 @@ edge hardware to GPU clusters. I also work on Computer Vision.
 
 ## Recent News
 
+- Dec 2026: "Exposing the Fragility of LLM Routing on Non-Dedicated GPUs" won the Best Poster Award at the HiPC 2026 Student Research Symposium.
 - Nov 2026: Quality Judges on a Diet accepted at the WVAQ Workshop at WACV 2027 [CORE A].
 - Nov 2026: Two posters accepted at the HiPC 2026 Student Research Symposium.
 - Nov 2026: Paper accepted at the EduHiPC 2026 Workshop.
@@ -92,12 +93,13 @@ R. Banerjee, A. Sharma, D. Mehta, **M. Nepal**, S. Gawali, Y. Simmhan
 **M. Nepal**, S. Das, S. Ayyagari, R. Ramesh, Y. Simmhan
 *IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC) - Workshop*, 2026
 
-### Engine-Dependent Configuration Tuning of Federated Learning on Edge Devices
-Vinay, H. A. Kollorath, **M. Nepal**, Y. Simmhan
-*IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC) - Workshop*, 2026
-
 ### Exposing the Fragility of LLM Routing on Non-Dedicated GPUs
 M. A. Qamar, **M. Nepal**, D. Mehta, Y. Simmhan
+*IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC) - Workshop*, 2026
+**Best Poster Award**
+
+### Engine-Dependent Configuration Tuning of Federated Learning on Edge Devices
+Vinay, H. A. Kollorath, **M. Nepal**, Y. Simmhan
 *IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC) - Workshop*, 2026
 
 ### TrafficFab: An Autonomic Edge-Cloud Testbed Fabric for AI-Driven Traffic Management
@@ -150,6 +152,10 @@ Research Area: Federated Learning for Resource Constrained IoT Devices
 -->
 
 ## Achievements
+
+### Best Poster Award at the HiPC 2026 Student Research Symposium
+*IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)*, 2026
+- Poster: Exposing the Fragility of LLM Routing on Non-Dedicated GPUs
 
 ### 1st Place in the TCSC SCALE Challenge
 *26th IEEE International Symposium on Cluster, Cloud, and Internet Computing*, 2026
@@ -232,6 +238,10 @@ Website: https://manjilnepal.github.io/
     <div class="news" id="news-box">
       <div class="news-viewport" tabindex="0" role="region" aria-label="Recent news, scrollable">
         <ol class="news-list">
+        <li class="news-item is-new">
+          <time class="news-date">Dec 2026</time>
+          <p class="news-text"><strong>Exposing the Fragility of LLM Routing on Non-Dedicated GPUs</strong> won the <span class="award">Best Poster Award</span> at the <a href="https://hipc.org/student-research-symposium/" target="_blank">HiPC 2026 Student Research Symposium</a>.</p>
+        </li>
         <li class="news-item is-new">
           <time class="news-date">Nov 2026</time>
           <p class="news-text"><strong>Quality Judges on a Diet</strong> accepted at the <a href="https://wacv2027-image-quality-workshop.github.io/" target="_blank">WVAQ Workshop</a> at <strong>WACV 2027</strong> <span class="venue-rank">[CORE A]</span>.</p>
@@ -344,8 +354,26 @@ Website: https://manjilnepal.github.io/
     </div>
 
     <div class="paper">
-      <a class="paper-img" href="assets/img/research/fl-engine-tuning.webp?v=2" aria-label="Enlarge figure: Flower discards late updates while Flotilla aggregates partial updates">
-        <img src="assets/img/research/fl-engine-tuning.webp?v=2" alt="Flower discards late updates while Flotilla aggregates partial updates" loading="lazy">
+      <a class="paper-img" href="assets/img/research/llm-routing.svg" aria-label="Enlarge figure: LLM router failing when a GPU owner reclaims the GPU">
+        <img src="assets/img/research/llm-routing.svg" alt="LLM router failing when a GPU owner reclaims the GPU" loading="lazy">
+      </a>
+      <div class="paper-body">
+        <span class="papertitle">Exposing the Fragility of LLM Routing on Non-Dedicated GPUs</span>
+        <br>
+        <span>M. A. Qamar,</span>
+        <strong>M. Nepal</strong>,
+        <span>D. Mehta, Y. Simmhan</span>
+        <br>
+        <em>IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)
+          Workshop</em>, 2026
+        <br>
+        <span class="award">Best Poster Award</span>
+      </div>
+    </div>
+
+    <div class="paper">
+      <a class="paper-img" href="assets/img/research/fl-engine-tuning.svg" aria-label="Enlarge figure: Flower discards late updates while Flotilla aggregates partial updates">
+        <img src="assets/img/research/fl-engine-tuning.svg" alt="Flower discards late updates while Flotilla aggregates partial updates" loading="lazy">
       </a>
       <div class="paper-body">
         <span class="papertitle">Engine-Dependent Configuration Tuning of Federated Learning on Edge
@@ -354,22 +382,6 @@ Website: https://manjilnepal.github.io/
         <span>Vinay, H. A. Kollorath,</span>
         <strong>M. Nepal</strong>,
         <span>Y. Simmhan</span>
-        <br>
-        <em>IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)
-          Workshop</em>, 2026
-      </div>
-    </div>
-
-    <div class="paper">
-      <a class="paper-img" href="assets/img/research/llm-routing.webp?v=2" aria-label="Enlarge figure: LLM router failing when a GPU owner reclaims the GPU">
-        <img src="assets/img/research/llm-routing.webp?v=2" alt="LLM router failing when a GPU owner reclaims the GPU" loading="lazy">
-      </a>
-      <div class="paper-body">
-        <span class="papertitle">Exposing the Fragility of LLM Routing on Non-Dedicated GPUs</span>
-        <br>
-        <span>M. A. Qamar,</span>
-        <strong>M. Nepal</strong>,
-        <span>D. Mehta, Y. Simmhan</span>
         <br>
         <em>IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)
           Workshop</em>, 2026
@@ -569,6 +581,23 @@ Website: https://manjilnepal.github.io/
   <!-- ── Achievements ── -->
   <section class="section figures achievements">
     <h2 id="achievements">Achievements</h2>
+
+    <div class="paper">
+      <div class="paper-img">
+        <img src="assets/img/research/llm-routing.svg" alt="LLM router failing when a GPU owner reclaims the GPU" loading="lazy">
+      </div>
+      <div class="paper-body">
+        <a href="https://hipc.org/student-research-symposium/" target="_blank">
+          <span class="papertitle">Best Poster Award at the HiPC 2026 Student Research Symposium</span>
+        </a>
+        <br>
+        <em>IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)</em>, 2026
+        <br>
+        <span>Poster: <strong>Exposing the Fragility of LLM Routing on Non-Dedicated GPUs</strong></span>
+        <br>
+        <span class="award">Best Poster Award</span>
+      </div>
+    </div>
 
     <div class="paper">
       <div class="paper-img">

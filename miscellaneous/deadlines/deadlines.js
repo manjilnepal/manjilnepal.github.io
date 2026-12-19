@@ -2,10 +2,15 @@
 
    Initial data (Nov 2026) came from the community-maintained ccf-deadlines
    list (github.com/ccfddl/ccf-deadlines); every venue was then checked
-   against its official call for papers on 2026-11-08 and again on
-   2026-12-09. When the next edition has an official page, the entry moves
-   to it and keeps the old paper deadline in `last`. Re-check the official
-   call before relying on a date.
+   against its official call for papers on 2026-11-08, 2026-12-09 and
+   2026-12-20. The tracker covers 2027 editions only: a venue whose 2027
+   deadline is not announced yet is listed as TBA, with its 2026 paper
+   deadline in `last` for the estimate. Re-check the official call before
+   relying on a date.
+
+   ── Top level ──
+   updated       Date of the last check, "YYYY-MM-DD".
+   years         Years shown in the year-at-a-glance summary (one tab each).
 
    ── Fields ──
    name, year    Shown as "CVPR 2027".
@@ -33,7 +38,8 @@
    matter: each area is sorted by the next upcoming deadline. To add an area,
    copy a whole { id, name, confs } block. */
 window.DEADLINES = {
-  updated: "2026-12-09",
+  updated: "2026-12-20",
+  years: [2027],
   areas: [
     {
       id: "ml",
@@ -42,14 +48,13 @@ window.DEADLINES = {
       confs: [
         {
           name: "NeurIPS",
-          year: 2026,
-          link: "https://neurips.cc/Conferences/2026",
-          when: "December 8-10 (Sydney), December 9-11 (Atlanta and Paris), 2026",
-          where: "Sydney, Australia; Atlanta, USA; Paris, France",
+          year: 2027,
+          link: "https://neurips.cc/Conferences/FutureMeetings",
+          when: "TBA, 2027",
+          where: "Europe (city TBA)",
           tz: "UTC",
-          deadlines: [
-            { paper: "2026-05-07 11:59", abstract: "2026-05-05 11:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-05-07 11:59", tz: "UTC", year: 2026 }
         },
         {
           name: "ICML",
@@ -138,18 +143,6 @@ window.DEADLINES = {
           last: { paper: "2025-03-08 09:59", tz: "UTC", year: 2025 }
         },
         {
-          name: "ECCV",
-          year: 2026,
-          every: 2,
-          link: "https://eccv.ecva.net/",
-          when: "September 8-12, 2026",
-          where: "Malmö, Sweden",
-          tz: "UTC-8",
-          deadlines: [
-            { paper: "2026-03-05 14:00", abstract: "2026-02-26 14:00" }
-          ]
-        },
-        {
           name: "WACV",
           year: 2027,
           link: "https://wacv.thecvf.com/",
@@ -163,14 +156,13 @@ window.DEADLINES = {
         },
         {
           name: "BMVC",
-          year: 2026,
-          link: "https://bmvc2026.bmva.org/",
-          when: "November 23-26, 2026",
-          where: "Lancaster, UK",
+          year: 2027,
+          link: "https://www.bmva.org/bmvc",
+          when: "TBA, 2027",
+          where: "TBA",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-05-29 23:59", abstract: "2026-05-22 23:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-05-29 23:59", tz: "AoE", year: 2026 }
         }
       ]
     },
@@ -194,15 +186,13 @@ window.DEADLINES = {
         },
         {
           name: "EMNLP",
-          year: 2026,
-          link: "https://2026.emnlp.org/",
-          when: "October 24-29, 2026",
-          where: "Budapest, Hungary (Hybrid)",
+          year: 2027,
+          link: "https://2027.emnlp.org/",
+          when: "Early November 2027 (tentative)",
+          where: "Mexico or Central America (TBA)",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-05-25 23:59", label: "ARR submission" },
-            { paper: "2026-08-02 23:59", label: "ARR commitment" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-05-25 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "NAACL",
@@ -236,30 +226,30 @@ window.DEADLINES = {
         },
         {
           name: "OSDI",
-          year: 2028,
-          link: "https://www.usenix.org/conference/osdi28",
-          when: "July 10-12, 2028",
-          where: "Seattle, WA, USA",
+          year: 2027,
+          link: "https://www.usenix.org/conference/osdi27/call-for-papers",
+          when: "July 7-9, 2027",
+          where: "Baltimore, MD, USA",
           tz: "UTC",
-          deadlines: [],
-          last: { paper: "2026-12-08 22:59", tz: "UTC", year: 2027 }
+          deadlines: [
+            { paper: "2026-12-08 22:59", abstract: "2026-12-01 22:59" }
+          ]
         },
         {
           name: "SOSP",
-          year: 2026,
-          link: "https://sigops.org/s/conferences/sosp/2026/index.html",
-          when: "September 29 - October 2, 2026",
-          where: "Clarion Congress Hotel Prague, Prague, Czechia",
+          year: 2027,
+          link: "https://www.sigops.org/newsletter-issue/3952/",
+          when: "TBA, 2027",
+          where: "Vancouver, Canada",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-04-01 23:59", abstract: "2026-03-26 23:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-04-01 23:59", tz: "AoE", year: 2026 }
         },
         {
           name: "EuroSys",
           year: 2027,
           link: "https://2027.eurosys.org/",
-          when: "April 19-23, 2027",
+          when: "April 19-22, 2027",
           where: "Rabat, Morocco",
           tz: "AoE",
           deadlines: [
@@ -293,25 +283,25 @@ window.DEADLINES = {
         },
         {
           name: "NSDI",
-          year: 2028,
-          link: "https://www.usenix.org/conference/nsdi28",
-          when: "May 9-11, 2028",
-          where: "Santa Clara, CA, USA",
-          tz: "UTC-7",
-          deadlines: [],
-          last: { paper: "2026-04-23 23:59", tz: "UTC-4", year: 2027 }
+          year: 2027,
+          link: "https://www.usenix.org/conference/nsdi27/call-for-papers",
+          when: "May 11-13, 2027",
+          where: "Providence, RI, USA",
+          tz: "UTC-4",
+          deadlines: [
+            { paper: "2026-04-23 23:59", abstract: "2026-04-16 23:59", label: "Spring" },
+            { paper: "2026-09-17 23:59", abstract: "2026-09-10 23:59", label: "Fall" }
+          ]
         },
         {
           name: "SoCC",
-          year: 2026,
-          link: "https://acmsocc.org/2026/",
-          when: "November 18-20, 2026",
-          where: "Singapore",
+          year: 2027,
+          link: "https://acmsocc.org/",
+          when: "TBA, 2027",
+          where: "TBA",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-02-13 23:59", abstract: "2026-02-06 23:59", label: "First round" },
-            { paper: "2026-07-14 23:59", abstract: "2026-07-07 23:59", label: "Second round" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-02-13 23:59", tz: "AoE", year: 2026 }
         }
       ]
     },
@@ -436,14 +426,13 @@ window.DEADLINES = {
         },
         {
           name: "HiPC",
-          year: 2026,
+          year: 2027,
           link: "https://hipc.org/",
-          when: "December 16-19, 2026",
-          where: "Bengaluru, India",
+          when: "TBA, 2027",
+          where: "TBA",
           tz: "AoE",
-          deadlines: [
-            { paper: "2026-07-08 23:59", abstract: "2026-07-01 23:59" }
-          ]
+          deadlines: [],
+          last: { paper: "2026-07-08 23:59", tz: "AoE", year: 2026 }
         }
       ]
     },

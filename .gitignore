@@ -11,3 +11,5 @@ assets/img/originals/
 
 # Images not referenced by any page
 assets/img/research/nlp.png
+blog/
+.claude/
