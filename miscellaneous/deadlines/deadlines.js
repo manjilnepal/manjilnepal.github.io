@@ -2,11 +2,12 @@
 
    Initial data (Nov 2026) came from the community-maintained ccf-deadlines
    list (github.com/ccfddl/ccf-deadlines); every venue was then checked
-   against its official call for papers on 2026-11-08, 2026-12-09 and
-   2026-12-20. The tracker covers 2027 editions only: a venue whose 2027
-   deadline is not announced yet is listed as TBA, with its 2026 paper
-   deadline in `last` for the estimate. Re-check the official call before
-   relying on a date.
+   against its official call for papers on 2026-11-08, 2026-12-09,
+   2026-12-20 and 2026-12-26 (the MLSys, ASPLOS and SenSys sites could not be
+   read on that last date; their deadlines had already passed). The tracker
+   covers 2027 editions only: a venue whose 2027 deadline is not announced yet
+   is listed as TBA, with its 2026 paper deadline in `last` for the estimate.
+   Re-check the official call before relying on a date.
 
    ── Top level ──
    updated       Date of the last check, "YYYY-MM-DD".
@@ -38,7 +39,7 @@
    matter: each area is sorted by the next upcoming deadline. To add an area,
    copy a whole { id, name, confs } block. */
 window.DEADLINES = {
-  updated: "2026-12-20",
+  updated: "2026-12-26",
   years: [2027],
   areas: [
     {
@@ -137,10 +138,11 @@ window.DEADLINES = {
           every: 2,
           link: "https://iccv.thecvf.com/Conferences/2027",
           when: "October 3-7, 2027",
-          where: "Hong Kong, China",
+          where: "Hong Kong Convention and Exhibition Centre, Hong Kong, China",
           tz: "AoE",
-          deadlines: [],
-          last: { paper: "2025-03-08 09:59", tz: "UTC", year: 2025 }
+          deadlines: [
+            { paper: "2027-03-11 23:59", abstract: "2027-03-04 23:59", abstractLabel: "Paper enrollment" }
+          ]
         },
         {
           name: "WACV",
@@ -157,10 +159,10 @@ window.DEADLINES = {
         {
           name: "BMVC",
           year: 2027,
-          link: "https://www.bmva.org/bmvc",
-          when: "TBA, 2027",
-          where: "TBA",
-          tz: "AoE",
+          link: "https://bmvc2027.bmva.org/",
+          when: "September 13-16, 2027",
+          where: "Bath, UK",
+          tz: "UTC",
           deadlines: [],
           last: { paper: "2026-05-29 23:59", tz: "AoE", year: 2026 }
         }
@@ -188,11 +190,14 @@ window.DEADLINES = {
           name: "EMNLP",
           year: 2027,
           link: "https://2027.emnlp.org/",
-          when: "Early November 2027 (tentative)",
-          where: "Mexico or Central America (TBA)",
+          when: "November 2-7, 2027",
+          where: "Barceló Maya Riviera, Mexico",
+          // The site gives the date only; ARR deadlines are 23:59 AoE.
+          // The commitment deadline is still TBA.
           tz: "AoE",
-          deadlines: [],
-          last: { paper: "2026-05-25 23:59", tz: "AoE", year: 2026 }
+          deadlines: [
+            { paper: "2027-04-05 23:59", label: "ARR submission" }
+          ]
         },
         {
           name: "NAACL",

@@ -685,6 +685,14 @@ strong {
   color: var(--text-muted);
 }
 
+/* Medal or rank, in the paper-title face */
+.edu-honor {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+}
+
 /* Thesis: a thin rule, a small label, the title in the paper-title face,
    and the venue as one muted line. */
 .thesis {
