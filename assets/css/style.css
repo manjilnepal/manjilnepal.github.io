@@ -1254,6 +1254,43 @@ span.misc-title {
   color: var(--text);
 }
 
+/* Photos: a plain grid of square crops, each linking to the full photo.
+   The section stays hidden until it has a photo in it. */
+#photos:not(:has(img)) {
+  display: none;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.photo-grid figure {
+  margin: 0;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.photo-grid figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 520px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
 /* ── Blog index (blog/) ── */
 /* Newspaper-style N x 2 grid of posts (two columns at every width).
    Flat cards: square images, hairline rules, no shadows or hover effects.
