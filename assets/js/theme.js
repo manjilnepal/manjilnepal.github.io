@@ -1,6 +1,6 @@
 // Light / dark theme toggle. The saved choice is applied before paint by a
 // one-line script in each page's <head>; this file only wires the button.
-// Default is light; the choice is remembered per visitor in localStorage.
+// Default is dark; the choice is remembered per visitor in localStorage.
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById('theme-toggle');
@@ -14,7 +14,7 @@
     btn.setAttribute('aria-label', next);
     btn.title = next;
     btn.setAttribute('aria-pressed', String(dark));
-    if (meta) meta.setAttribute('content', dark ? '#121110' : '#ffffff');
+    if (meta) meta.setAttribute('content', dark ? '#020c07' : '#ffffff');
   }
 
   apply(root.getAttribute('data-theme') === 'dark');

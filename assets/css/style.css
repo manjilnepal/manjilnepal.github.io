@@ -1,69 +1,62 @@
 /* Fonts loaded via <link> in HTML for non-blocking parallel fetch */
 
 /* ── Design tokens ──
-   Light academic palette: white page, black text, burnt-orange links that
-   turn deep blue on hover, neutral grey rules. A dark theme (below) swaps
-   these tokens when <html data-theme="dark"> is set by the theme toggle. */
+   After docs.baseten.co: near-black green page, sage text, one bright green,
+   square corners. Dark is the default (<html data-theme="dark">); the light
+   tokens in :root apply when the theme toggle removes that attribute. */
 :root {
   color-scheme: light;
-  --text: #1a1a1a;
-  --text-muted: #4d4d4d;
-  --text-faint: #6b6b6b;
-  --link: #c0530e;
-  --link-hover: #1f4fa3;
-  --rule: #e2e2e2;
-  --rule-soft: #eeeeee;
-  --surface: #fcf7f2;
+  --heading: #000000;
+  --text: #3e4441;
+  --text-muted: #575d56;
+  --text-faint: #61675e;
+  --link: #007633;
+  --link-hover: #000000;
+  --rule: #c7d4c4;
+  --rule-soft: #e3eae1;
+  --surface: #f1f5f0;
   --bg: #ffffff;
-  --accent-strong: #b54708;
+  --accent-strong: #007633;
   --figure-bg: #ffffff;
-  --figure-filter: none;
   --on-link: #ffffff;          /* text on a link-coloured fill (chips, tabs) */
-  --track: #c9ced6;            /* switch track, off state */
-  --scroll-thumb: #b9bec6;
-  --scroll-thumb-hover: #8f959e;
-  --new-bg: #fdefe3;           /* highlight behind new news items */
-  --award-hi: #fde9a6;
-  --award-lo: #f2c14e;
-  --award-border: #c9962a;
-  --award-text: #5c3a00;
-  --award-disc: #ffffff;
-  --trophy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b07a00' d='M7 3h10v2h4v3a4 4 0 0 1-4 4h-.35A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 7.35 12H7a4 4 0 0 1-4-4V5h4V3zm0 4H5v1a2 2 0 0 0 2 2V7zm10 0v3a2 2 0 0 0 2-2V7h-2z'/%3E%3C/svg%3E");
-  --thesis-rule: #ecc3a4;
+  --track: #a2ae9d;            /* switch track, off state */
+  --scroll-thumb: #a2ae9d;
+  --scroll-thumb-hover: #575d56;
+  --new-bg: rgba(0, 151, 53, 0.08);  /* highlight behind new news items */
+  --award-bg: rgba(245, 158, 11, 0.12);
+  --award-border: rgba(180, 100, 0, 0.3);
+  --award-text: #8a4b00;
+  --thesis-rule: rgba(0, 151, 53, 0.3);
   --backdrop: rgba(255, 255, 255, 0.85);
-  /* IBM Plex Serif for the name, section headings and titles; IBM Plex Sans for
-     reading. Noto Serif Devanagari covers the Nepali half of the name. */
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-display: 'IBM Plex Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  /* Inter for reading and headings, Geist Mono for dates, labels and controls.
+     Noto Sans Devanagari covers the Nepali half of the name. */
+  --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Dark theme: near-black page, off-white text, the same orange/blue pair
-   lifted in lightness so links stay readable. Figures keep a white card. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --text: #e6e4e1;
-  --text-muted: #b8b4ae;
-  --text-faint: #8f8a84;
-  --link: #f0894a;
-  --link-hover: #8fb4ff;
-  --rule: #34312e;
-  --rule-soft: #262422;
-  --surface: #1b1917;
-  --bg: #121110;
-  --accent-strong: #f5a35c;
-  --figure-bg: #ffffff;
-  --figure-filter: brightness(0.92);
-  --on-link: #121110;
-  --track: #4a4744;
-  --scroll-thumb: #4f4b47;
-  --scroll-thumb-hover: #6c6762;
-  --new-bg: #2a1e15;
-  --award-hi: #f5d77a;
-  --award-lo: #d9a632;
-  --award-border: #b9891f;
-  --award-text: #3a2400;
-  --award-disc: #fff8e1;
-  --thesis-rule: #7a4a2a;
+  --heading: #ffffff;
+  --text: #c7d4c4;
+  --text-muted: #a2ae9d;
+  --text-faint: #858c82;
+  --link: #19e76e;
+  --link-hover: #ffffff;
+  --rule: #323432;
+  --rule-soft: #262826;
+  --surface: #0c1510;
+  --bg: #020c07;
+  --accent-strong: #19e76e;
+  --figure-bg: #f4f9f3;
+  --on-link: #000000;
+  --track: #575d56;
+  --scroll-thumb: #575d56;
+  --scroll-thumb-hover: #a2ae9d;
+  --new-bg: rgba(25, 231, 110, 0.1);
+  --award-bg: rgba(251, 191, 36, 0.1);
+  --award-border: rgba(251, 191, 36, 0.3);
+  --award-text: #fbbf24;
+  --thesis-rule: rgba(25, 231, 110, 0.3);
   --backdrop: rgba(0, 0, 0, 0.8);
 }
 
@@ -93,7 +86,7 @@
 .md-view {
   margin: 0;
   padding: 40px 0 8px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.7;
   white-space: pre-wrap;
@@ -116,13 +109,13 @@
   padding: 0 5px 0 11px;
   font: inherit;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  font-family: var(--font-mono);
 }
 
 .voice-toggle:focus-visible {
@@ -142,7 +135,6 @@
   position: relative;
   width: 34px;
   height: 19px;
-  border-radius: 999px;
   background: var(--track);
 }
 
@@ -152,9 +144,7 @@
   left: 2.5px;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 /* Checked = AI voice: thumb travels the track's inner width. */
@@ -179,7 +169,6 @@
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 50%;
 }
 
 .theme-toggle:hover {
@@ -239,21 +228,20 @@ a:hover {
 a:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
-  border-radius: 2px;
 }
 
 h2 {
-  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 20px;
+  font-size: 22px;
   margin: 0;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
+  letter-spacing: -0.025em;
+  color: var(--heading);
 }
 
 strong {
   font-size: inherit;
+  font-weight: 600;
+  color: var(--heading);
 }
 
 .name {
@@ -261,14 +249,13 @@ strong {
   margin: 0 0 10px;
   /* Scales with viewport so the Devanagari half never collides
      with the profile photo at mid widths. */
-  font-family: var(--font-display);
   font-size: clamp(26px, 4.1vw, 35px);
   font-weight: 600;
   text-align: center;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   text-wrap: balance;
-  color: var(--text);
+  color: var(--heading);
 }
 
 /* ── Layout ── */
@@ -364,15 +351,12 @@ strong {
   top: -10px;
   left: -22px;
   padding: 7px 14px;
-  font-family: var(--font-display);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
   color: var(--on-link);
   background: var(--link);
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
   transform-origin: 85% 100%;
   transform: scale(0.4);
   opacity: 0;
@@ -412,8 +396,7 @@ strong {
   padding: 26px 0 8px;
 }
 
-/* Hairline runs the full column for structure; the short ochre dash over it
-   marks the label itself, so the eye catches the heading before the rule. */
+/* Hairline runs the full column for structure. */
 .section h2 {
   position: relative;
   margin-bottom: 14px;
@@ -427,17 +410,6 @@ strong {
   font-size: 15px;
   font-weight: 400;
   margin-left: 8px;
-}
-
-.section h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 34px;
-  height: 2px;
-  background: var(--link);
-  opacity: 0.55;
 }
 
 /* ── Lede paragraph ── */
@@ -477,15 +449,13 @@ strong {
   overflow: hidden;
   background: var(--figure-bg);
   border: 1px solid var(--rule);
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .entry-img img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: var(--figure-filter);
+  mix-blend-mode: multiply;
 }
 
 /* Logo file carries a wide transparent margin: enlarge to match the others */
@@ -513,10 +483,10 @@ strong {
 }
 
 .entry-title {
-  font-family: var(--font-display);
   font-size: 19px;
   font-weight: 600;
   line-height: 1.35;
+  color: var(--heading);
 }
 
 /* Organization heading. Everything in the entry hangs off one vertical
@@ -536,14 +506,14 @@ strong {
   transform: translate(-50%, -50%);
   width: 12px;
   height: 12px;
-  border-radius: 50%;
   background: var(--text-muted);
 }
 
 .entry-date {
-  font-size: 15px;
+  font-size: 13.5px;
   color: var(--text-muted);
   margin: 3px 0 6px;
+  font-family: var(--font-mono);
 }
 
 /* ── Timeline (promotion progression) ── */
@@ -596,7 +566,6 @@ strong {
   transform: translate(-50%, -50%);
   width: 8px;
   height: 8px;
-  border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--text-faint);
 }
@@ -658,6 +627,7 @@ strong {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
+  color: var(--heading);
 }
 
 .edu-line {
@@ -669,9 +639,10 @@ strong {
 }
 
 .edu-date {
-  font-size: 15px;
+  font-size: 13.5px;
   color: var(--text-muted);
   white-space: nowrap;
+  font-family: var(--font-mono);
 }
 
 .edu-degree::after {
@@ -688,7 +659,6 @@ strong {
 /* Medal or rank, in the paper-title face */
 .edu-honor {
   margin-top: 4px;
-  font-family: var(--font-display);
   font-size: 16px;
   font-style: italic;
 }
@@ -704,21 +674,21 @@ strong {
 .thesis-label {
   display: block;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-faint);
+  font-family: var(--font-mono);
 }
 
 .thesis-title {
   display: block;
   margin-top: 3px;
-  font-family: var(--font-display);
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--text);
   text-wrap: balance;
+  color: var(--heading);
 }
 
 .thesis-title:hover,
@@ -765,7 +735,6 @@ strong {
 .paper-img img {
   width: 100%;
   display: block;
-  border-radius: 4px;
   border: 1px solid var(--rule-soft);
 }
 
@@ -787,8 +756,6 @@ strong {
   justify-content: center;
   background: var(--figure-bg);
   border: 1px solid var(--rule);
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .figures .paper-img img {
@@ -796,8 +763,7 @@ strong {
   height: 100%;
   object-fit: contain;
   border: 0;
-  border-radius: 0;
-  filter: var(--figure-filter);
+  mix-blend-mode: multiply;
 }
 
 /* Achievement logos carry their own generous white margin */
@@ -822,7 +788,6 @@ strong {
   bottom: 6px;
   width: 22px;
   height: 22px;
-  border-radius: 5px;
   background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 13px no-repeat;
   opacity: 0;
 }
@@ -830,7 +795,6 @@ strong {
 .publications .paper-img:hover,
 .publications .paper-img:focus-visible {
   border-color: var(--text-faint);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .publications .paper-img:hover::after,
@@ -850,10 +814,8 @@ strong {
   margin: auto;
   padding: 0;
   border: 0;
-  border-radius: 10px;
   background: var(--bg);
   color: var(--text);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
   overflow: hidden;
 }
 
@@ -868,8 +830,7 @@ strong {
   max-height: calc(92vh - 64px);
   margin: 0 auto;
   padding: 16px;
-  background: var(--figure-bg);
-  filter: var(--figure-filter);
+  background: #ffffff;
   cursor: zoom-out;
 }
 
@@ -882,6 +843,7 @@ strong {
   font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
+  color: var(--heading);
 }
 
 .lightbox-caption span {
@@ -899,7 +861,6 @@ strong {
   color: var(--text-muted);
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 6px;
   cursor: pointer;
 }
 
@@ -921,13 +882,12 @@ strong {
 }
 
 /* Titles read as headings, not links: same dark ink whether or not the
-   paper has a URL yet, turning blue only on hover when it does. */
+   paper has a URL yet, turning green only on hover when it does. */
 .papertitle {
-  font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--text);
+  color: var(--heading);
 }
 
 a:hover .papertitle,
@@ -945,36 +905,21 @@ a:focus-visible .papertitle {
 }
 
 /* Conference tier badge shown beside the venue */
-/* Award badge: gold medal-style pill with a trophy disc, so awards stand
-   out from plain text. Colours come from the --award-* tokens. */
+/* Award badge: flat amber tag, so awards stand out from the green. Colours
+   come from the --award-* tokens. */
 .award {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   margin: 6px 0 2px;
-  padding: 2px 11px 2px 2px;
+  padding: 1px 8px;
   border: 1px solid var(--award-border);
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--award-hi) 0%, var(--award-lo) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(120, 80, 0, 0.18);
+  background: var(--award-bg);
   color: var(--award-text);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
   line-height: 1.5;
   white-space: nowrap;
   vertical-align: middle;
-}
-
-/* Trophy inside a small white disc at the start of the pill */
-.award::before {
-  content: "";
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--award-disc) var(--trophy) center / 11px no-repeat;
-  box-shadow: 0 0 0 1px var(--award-border);
 }
 
 .news-text .award {
@@ -984,16 +929,16 @@ a:focus-visible .papertitle {
 
 .venue-rank {
   color: var(--accent-strong);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;
+  font-family: var(--font-mono);
 }
 
-/* Author list: own name set in Inter Black so it stands out by weight alone */
+/* Author list: own name bold so it stands out */
 .paper-body > strong {
-  color: var(--text);
-  font-weight: 900;
+  font-weight: 700;
 }
 
 /* ── Collapsible abstracts ── */
@@ -1027,7 +972,6 @@ details summary::before {
   font-size: 15px;
   line-height: 1;
   border: 1.5px solid var(--rule);
-  border-radius: 3px;
   background: var(--surface);
   color: var(--text-muted);
   font-weight: 400;
@@ -1037,7 +981,6 @@ details summary::before {
 details summary:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 3px;
-  border-radius: 3px;
   color: var(--text);
 }
 
@@ -1074,11 +1017,9 @@ details p {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
   color: var(--text-muted);
   background: var(--bg);
   border: 1px solid var(--rule);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .to-top[hidden] {
@@ -1118,7 +1059,6 @@ details p {
 .news-viewport:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* Always-visible scrollbar, so it is obvious the list holds more. Custom
@@ -1131,12 +1071,10 @@ details p {
 
 .news-viewport::-webkit-scrollbar-track {
   background: var(--surface);
-  border-radius: 8px;
 }
 
 .news-viewport::-webkit-scrollbar-thumb {
   background: var(--scroll-thumb);
-  border-radius: 8px;
 }
 
 .news-viewport::-webkit-scrollbar-thumb:hover {
@@ -1161,15 +1099,15 @@ details p {
   column-gap: 14px;
   align-items: baseline;
   padding: 6px 10px;
-  border-radius: 6px;
 }
 
 .news-date {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--text-muted);
+  font-family: var(--font-mono);
 }
 
 .news-text {
@@ -1178,7 +1116,7 @@ details p {
   color: var(--text);
 }
 
-/* New entries: a soft highlight and an orange date led by a dot.
+/* New entries: a soft highlight and a green date led by a dot.
    Add class="news-item is-new" to mark an item; remove it when it ages out. */
 .news-item.is-new {
   background: var(--new-bg);
@@ -1195,7 +1133,6 @@ details p {
   height: 7px;
   margin-right: 6px;
   vertical-align: 1px;
-  border-radius: 50%;
   background: var(--link);
 }
 
@@ -1206,13 +1143,14 @@ details p {
   display: flex;
   gap: 8px;
   padding: 22px 56px 0 0;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-faint);
+  font-family: var(--font-mono);
 }
 
 .page-nav [aria-current="page"] {
-  color: var(--text);
+  color: var(--heading);
 }
 
 /* ── Miscellaneous page ── */
@@ -1227,14 +1165,13 @@ details p {
 }
 
 .misc-title {
-  font-family: var(--font-display);
   font-weight: 600;
   font-size: 18px;
 }
 
 span.misc-title {
   display: block;
-  color: var(--text);
+  color: var(--heading);
 }
 
 .misc-meta {
@@ -1308,15 +1245,15 @@ span.misc-title {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--surface);
-  filter: var(--figure-filter);
 }
 
 .blog-card-kicker {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-strong);
+  font-family: var(--font-mono);
 }
 
 /* Text column fills the card; the date sits on the bottom edge. */
@@ -1346,7 +1283,7 @@ span.misc-title {
 }
 
 .blog-card-title a {
-  color: var(--text);
+  color: var(--heading);
 }
 
 .blog-card-title a::after {
@@ -1371,6 +1308,7 @@ span.misc-title {
   padding-top: 6px;
   font-size: 13px;
   color: var(--text-faint);
+  font-family: var(--font-mono);
 }
 
 /* Every row gets the same height (grid-auto-rows: 1fr), so all cards are
@@ -1510,17 +1448,16 @@ span.misc-title {
 
 .post h3 {
   margin: 26px 0 8px;
-  font-family: var(--font-display);
   font-size: 19px;
   font-weight: 600;
+  color: var(--heading);
 }
 
 .post code {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.88em;
   padding: 1px 4px;
   background: var(--surface);
-  border-radius: 3px;
 }
 
 .post pre {
@@ -1529,7 +1466,6 @@ span.misc-title {
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--rule-soft);
-  border-radius: 4px;
   line-height: 1.55;
 }
 
@@ -1553,8 +1489,7 @@ span.misc-title {
   display: block;
   max-width: 100%;
   height: auto;
-  background: var(--figure-bg);
-  filter: var(--figure-filter);
+  background: #ffffff;
 }
 
 .post figcaption {
@@ -1621,14 +1556,12 @@ span.misc-title {
   font-weight: 600;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 12px;
 }
 
 .meme-li iframe {
   display: block;
   width: 100%;
   border: 1px solid var(--rule);
-  border-radius: 10px;
 }
 
 .meme-li-link {
@@ -1663,7 +1596,6 @@ span.misc-title {
   font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--rule);
-  border-radius: 999px;
 }
 
 .meme-confs a:hover {
@@ -1704,7 +1636,6 @@ span.misc-title {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
-  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -1731,10 +1662,9 @@ span.misc-title {
 }
 
 .dl-month-name {
-  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--heading);
 }
 
 .dl-month-now .dl-month-name {
@@ -1744,6 +1674,7 @@ span.misc-title {
 .dl-month-year {
   font-size: 12px;
   color: var(--text-faint);
+  font-family: var(--font-mono);
 }
 
 .dl-month-items {
@@ -1757,15 +1688,15 @@ span.misc-title {
   color: var(--rule);
 }
 
-/* Announced: solid teal. Expected: dashed outline. Passed: muted grey. */
+/* Announced: solid green. Expected: dashed outline. Passed: muted grey. */
 .dl-chip {
   display: inline-block;
   padding: 1px 8px;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.55;
   white-space: nowrap;
-  border-radius: 999px;
+  font-family: var(--font-mono);
 }
 
 .dl-chip-announced {
@@ -1806,8 +1737,6 @@ a.dl-chip:hover {
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   pointer-events: none;
 }
 
@@ -1820,9 +1749,9 @@ a.dl-chip:hover {
 }
 
 .dl-pop-title {
-  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 600;
+  color: var(--heading);
 }
 
 .dl-pop-rows {
@@ -1868,7 +1797,6 @@ a.dl-chip:hover {
   display: inline-flex;
   margin-bottom: 8px;
   border: 1px solid var(--rule);
-  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -1931,7 +1859,6 @@ a.dl-chip:hover {
   color: var(--link);
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 999px;
   cursor: pointer;
 }
 
@@ -1967,7 +1894,6 @@ a.dl-chip:hover {
   padding: 12px;
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 10px;
   scroll-margin-top: 16px;
   transition: border-color 0.15s;
 }
@@ -1978,7 +1904,6 @@ a.dl-chip:hover {
 
 .dl-card:target {
   border-color: var(--link-hover);
-  box-shadow: 0 0 0 3px rgba(31, 79, 163, 0.15);
 }
 
 /* Calendar-page date block: month on top, day below. */
@@ -1988,33 +1913,27 @@ a.dl-chip:hover {
   align-items: center;
   overflow: hidden;
   border: 1px solid var(--link);
-  border-radius: 8px;
-}
-
-/* The date block is a link; keep its rounded corners when focused. */
-.dl-date:focus-visible {
-  border-radius: 8px;
 }
 
 .dl-date-m {
   width: 100%;
   padding: 1px 0;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-align: center;
   text-transform: uppercase;
   color: var(--on-link);
   background: var(--link);
+  font-family: var(--font-mono);
 }
 
 .dl-date-d {
   padding: 2px 0 3px;
-  font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
   line-height: 1.15;
-  color: var(--text);
+  color: var(--heading);
 }
 
 .dl-card-tba .dl-date {
@@ -2053,14 +1972,13 @@ a.dl-chip:hover {
 
 
 .dl-name {
-  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .dl-card-tba .dl-name {
-  color: var(--text);
+  color: var(--heading);
 }
 
 .dl-card-tba .dl-name:hover {
@@ -2070,11 +1988,11 @@ a.dl-chip:hover {
 .dl-tag {
   padding: 0 7px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.6;
   color: var(--text-faint);
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  font-family: var(--font-mono);
 }
 
 .dl-sub {
@@ -2131,7 +2049,6 @@ a.dl-chip:hover {
 
 .footer-flag img {
   display: block;
-  border-radius: 4px;
 }
 
 .footer-credit {
@@ -2154,6 +2071,7 @@ a.dl-chip:hover {
     flex-direction: column-reverse;
     text-align: center;
     gap: 20px;
+    padding-top: 64px;  /* clears the corner controls */
   }
 
   .header-photo {
@@ -2232,6 +2150,25 @@ a.dl-chip:hover {
 
 /* ── Print (for CV-style printing) ── */
 @media print {
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --heading: #000;
+    --text: #000;
+    --text-muted: #333;
+    --text-faint: #555;
+    --link: #000;
+    --accent-strong: #000;
+    --rule: #ccc;
+    --rule-soft: #ddd;
+    --surface: #fff;
+    --bg: #fff;
+    --figure-bg: #fff;
+    --new-bg: none;
+    --award-bg: none;
+    --award-border: #999;
+    --award-text: #000;
+  }
+
   body {
     max-width: none;
     font-size: 11pt;
